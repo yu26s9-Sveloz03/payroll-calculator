@@ -20,7 +20,13 @@ public class PayrollCalculator {
         payRate = scanner.nextFloat();
         scanner.nextLine();
 
-        grossPay = hoursWorked * payRate;
+        if (hoursWorked > 40) {
+            float overtimeHours = hoursWorked - 40;
+            float overtimePay = overtimeHours * payRate * 1.5f;
+            grossPay = payRate * 40 + overtimePay;
+        } else {
+            grossPay = hoursWorked * payRate;
+        }
         System.out.println(name + ", your gross pay is $" + String.format("%.2f",grossPay));
     }
 }

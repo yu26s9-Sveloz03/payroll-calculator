@@ -11,22 +11,45 @@ public class PayrollCalculator {
         float payRate;
         float grossPay;
 
-        System.out.print("What is your name: ");
-        name = scanner.nextLine();
-        System.out.print("How many hours did you work: ");
-        hoursWorked = scanner.nextFloat();
-        scanner.nextLine();
-        System.out.print("What is your pay rate: ");
-        payRate = scanner.nextFloat();
-        scanner.nextLine();
+        name = getName();
 
+        hoursWorked = getHours();
+
+        payRate = getRate();
+
+        grossPay = grossPay(hoursWorked,payRate);
+
+        System.out.println(name + ", your gross pay is $" + String.format("%.2f",grossPay));
+    }
+
+    public static Float grossPay(float hoursWorked, float payRate){
+        float totalPay;
         if (hoursWorked > 40) {
             float overtimeHours = hoursWorked - 40;
             float overtimePay = overtimeHours * payRate * 1.5f;
-            grossPay = payRate * 40 + overtimePay;
+            totalPay = payRate * 40 + overtimePay;
         } else {
-            grossPay = hoursWorked * payRate;
+            totalPay = hoursWorked * payRate;
         }
-        System.out.println(name + ", your gross pay is $" + String.format("%.2f",grossPay));
+        return totalPay;
+    }
+
+    public static String getName(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("What is your name: ");
+        return scanner.nextLine();
+    }
+
+    public static Float getHours(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("How many hours did you work: ");
+        return scanner.nextFloat();
+    }
+
+    public static Float getRate(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("What is your pay rate: ");
+        return scanner.nextFloat();
+
     }
 }
